@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Consulta CEP - BrasilAPI</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+  <div class="container mt-5">
+    <div class="card shadow-lg p-4 rounded">
+      <h2 class="mb-4 text-center">Consultar Endereço por CEP</h2>
+
+      <div class="mb-3">
+        <label for="cep" class="form-label">CEP</label>
+        <input type="text" id="cep" maxlength="8" class="form-control" placeholder="Digite o CEP" />
+      </div>
+
+      <div class="mb-3 text-center">
+        <button class="btn btn-primary px-4" onclick="consultarCEP()">Buscar</button>
+      </div>
+
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label for="estado" class="form-label">Estado</label>
+          <input type="text" id="estado" class="form-control" disabled />
+        </div>
+
+        <div class="col-md-6">
+          <label for="cidade" class="form-label">Cidade</label>
+          <input type="text" id="cidade" class="form-control" disabled />
+        </div>
+
+        <div class="col-md-6">
+          <label for="bairro" class="form-label">Bairro</label>
+          <input type="text" id="bairro" class="form-control" disabled />
+        </div>
+
+        <div class="col-md-6">
+          <label for="rua" class="form-label">Rua</label>
+          <input type="text" id="rua" class="form-control" disabled />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  async function consultarCEP() {
+    const cep = document.getElementById("cep").value.trim();
+    if (!cep.match(/^\d{8}$/)) {
+      alert("CEP inválido. Digite 8 números.");
+      return;
+    }
+
+    try {
+      const response = await fetch(`http://127.0.0.1:5000/cep/${cep}`);
+      if (!response.ok) throw new Error("CEP não encontrado");
+      
+      const data = await response.json();
+
+      // CAMPOS DO VIACEP
+      document.getElementById("estado").value = data.uf;
+      document.getElementById("cidade").value = data.localidade;
+      document.getElementById("bairro").value = data.bairro;
+      document.getElementById("rua").value = data.logradouro;
+
+    } catch (error) {
+      alert("Erro ao consultar o CEP: " + error.message);
+    }
+  }
+</script>
+
+</body>
+</html>
