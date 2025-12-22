@@ -17,5 +17,3 @@ O fluxo de dados foi projetado para seguir as melhores práticas de desenvolvime
 2-Server (Backend): Recebe o CEP, valida o formato e faz a requisição à API externa.
 3-ViaCEP (External API): Fornece os dados brutos do endereço.
 4-Processamento: O backend formata a resposta e a envia de volta ao Frontend.
-
-#Demonstração
